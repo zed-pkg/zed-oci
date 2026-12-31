@@ -6,7 +6,7 @@ FROM ${ZED_OCI_IMAGE} AS workspace
 RUN zed init project --org example \
     && test -s /workspace/project/.zpkg.toml
 
-FROM debian:bookworm-slim@sha256:3783cc01769c7b2b1b83a5c5ad96c815348e28ed7da68e2e3687004faa906251
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 WORKDIR /app
 COPY --from=workspace --chown=65532:65532 /workspace/project/ /app/
